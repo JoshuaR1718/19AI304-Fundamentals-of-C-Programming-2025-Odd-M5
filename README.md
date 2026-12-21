@@ -39,7 +39,49 @@
 ### Step 12: 
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+void swapv(int x, int y);
+void swapr(int *x, int *y);
+
+int main() {
+    int a = 15, b = 30;
+
+    printf("Before swapv: a = %d, b = %d\n", a, b);
+    swapv(a, b);
+    printf("After swapv: a = %d, b = %d\n", a, b);
+
+    printf("Before swapr: a = %d, b = %d\n", a, b);
+    swapr(&a, &b);
+    printf("After swapr: a = %d, b = %d\n", a, b);
+
+    return 0;
+}
+
+void swapv(int x, int y) {
+    int t = x;
+    x = y;
+    y = t;
+    printf("Inside swapv: x = %d, y = %d\n", x, y);
+}
+
+void swapr(int *x, int *y) {
+    int t = *x;
+    *x = *y;
+    *y = t;
+    printf("Inside swapr: *x = %d, *y = %d\n", *x, *y);
+}
+```
 # Output:
+```text
+Before swapv: a = 15, b = 30
+Inside swapv: x = 30, y = 15
+After swapv: a = 15, b = 30
+Before swapr: a = 15, b = 30
+Inside swapr: *x = 30, *y = 15
+After swapr: a = 30, b = 15
+```
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +119,37 @@
 ### Step 10:
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+int fibo(int x) {
+    if (x == 0 || x == 1)
+        return x;
+    else
+        return fibo(x - 1) + fibo(x - 2);
+}
+
+int main() {
+    int n, i;
+
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci series:\n");
+    for (i = 0; i < n; i++) {
+        printf("%d ", fibo(i));
+    }
+    printf("\n");
+
+    return 0;
+}
+```
 # Output:
+```text
+Enter number of terms: 8
+Fibonacci series:
+0 1 1 2 3 5 8 13 
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +191,48 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+void printEvenOdd(int cur, int limit) {
+    if (cur > limit)
+        return;
+
+    if (cur == limit)
+        printf("%d", cur);
+    else
+        printf("%d, ", cur);
+
+    printEvenOdd(cur + 2, limit);
+}
+
+int main() {
+    int lowerLimit, upperLimit;
+
+    printf("Enter lower limit: ");
+    scanf("%d", &lowerLimit);
+    printf("Enter upper limit: ");
+    scanf("%d", &upperLimit);
+
+    printf("Even/odd numbers from %d to %d:\n", lowerLimit, upperLimit);
+    printEvenOdd(lowerLimit, upperLimit);
+    printf("\n");
+
+    return 0;
+}
+```
 # Output:
+```text
+Enter lower limit: 4
+Enter upper limit: 12
+Even/odd numbers from 4 to 12:
+4, 6, 8, 10, 12
+
+Enter lower limit: 3
+Enter upper limit: 11
+Even/odd numbers from 3 to 11:
+3, 5, 7, 9, 11
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +274,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *ptr;
+    int n, i, sum = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    ptr = (int *)calloc(n, sizeof(int));
+    if (ptr == NULL) {
+        printf("Memory allocation failed\n");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", ptr + i);
+    }
+
+    for (i = 0; i < n; i++) {
+        sum += *(ptr + i);
+    }
+
+    printf("Sum = %d\n", sum);
+    free(ptr);
+
+    return 0;
+}
+```
 # Output:
+```text
+Enter number of elements: 5
+Enter 5 integers:
+5 10 15 20 25
+Sum = 75
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +348,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+void displayArray(int *arr, int size);
+
+int main() {
+    int arr[5], i;
+
+    printf("Enter 5 integers:\n");
+    for (i = 0; i < 5; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Array elements: ");
+    displayArray(arr, 5);
+
+    return 0;
+}
+
+void displayArray(int *arr, int size) {
+    int i;
+    for (i = 0; i < size; i++) {
+        printf("%d ", *(arr + i));
+    }
+    printf("\n");
+}
+```
 # Output:
+```text
+Enter 5 integers:
+2 4 6 8 10
+Array elements: 2 4 6 8 10 
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
